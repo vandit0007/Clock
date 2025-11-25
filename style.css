@@ -1,0 +1,121 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+body {
+  background: #000;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.clock {
+  position: relative;
+  width: 40vw;
+  height: 40vw;
+  max-width: 400px;
+  max-height: 400px;
+  background: #444cf7;
+  border-radius: 50%;
+  box-shadow: 0 5px 24px #2b3cde;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.numbers {
+  position: absolute;
+  width: 90%;
+  height: 90%;
+  top: 5%;
+  left: 5%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.numbers div {
+  position: absolute;
+  color: #fff;
+  font-size: 1.3em;
+  font-weight: bold;
+  /* place using transform based on index (manually for demo; JS can do exactly if you want all numbers) */
+}
+.numbers div:nth-child(1) { top: 2%; left: 46%; }
+.numbers div:nth-child(3) { top: 46%; right: 2%; }
+.numbers div:nth-child(5) { bottom: 2%; left: 46%; }
+.numbers div:nth-child(7) { top: 46%; left: 2%; }
+/* ...remaining dashes similarly positioned... */
+.dot {
+  position: absolute;
+  top: 48%;
+  left: 48%;
+  width: 4%;
+  height: 4%;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #353b72b0, 0 0 16px #fff00070 inset;
+  z-index: 2;
+}
+.hour-hand, .minute-hand, .second-hand {
+  position: absolute;
+  border-radius: 20px;
+  left: 49%;
+  bottom: 50%;
+  transform: translateX(-50%);
+  transform-origin: bottom;
+}
+.hour-hand {
+  width: 2.8%;
+  height: 20%;
+  background: #00f6ff;
+  z-index: 1;
+}
+.minute-hand {
+  width: 2%;
+  height: 28%;
+  background: #82f95b;
+  z-index: 1;
+}
+.second-hand {
+  width: 1.4%;
+  height: 32%;
+  background: #f78460;
+  z-index: 1;
+}
+.digital-clock {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #001f4b80;
+  box-shadow: 0px 0px 8px #fff2ff inset;
+  color: aqua;
+  font-size: 1.5em;
+  border-radius: 12px;
+  display: flex;
+  gap: 8px;
+  padding: 6px 24px;
+  align-items: center;
+}
+#dh { color: #2de9ff; }
+#dm { color: #00ff9f; }
+#ds { color: #ff9524; }
+
+/* Responsive design */
+@media screen and (max-width: 500px) {
+  .clock {
+    width: 90vw;
+    height: 90vw;
+    max-width: 98vw;
+    max-height: 98vw;
+  }
+  .digital-clock {
+    font-size: 1em;
+    padding: 4px 10px;
+    bottom: 6%;
+  }
+}
